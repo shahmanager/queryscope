@@ -179,7 +179,7 @@ README are a **summary** of that generated report; if they ever disagree, the ge
 files win. Latency figures are intentionally omitted here because they are machine- and
 run-dependent.
 
-- **64 questions** across 9 categories: simple, aggregate, trend, top_n, comparison, distribution, join_lookup, ambiguous, out_of_scope.
+- **65 questions** across 10 categories: the nine analytical/refusal categories plus `known_limitation`, which holds a real failure in the accuracy denominator on purpose. See the generated "Known limitation cases" table in [`RESULTS.md`](docs/evaluation/RESULTS.md).
 - **Deterministic 70/30 split** by hash of question id. Threshold tuned on calibration only; all headline numbers from the 18 held-out cases.
 - **Execution accuracy** compares result sets to independently written gold SQL, order-insensitive, floats to 2 decimals.
 - **Refusal precision** is measured across *every* category, so a wrongly refused in-scope question counts as a false positive.
@@ -305,7 +305,7 @@ queryscope/
 │   ├── __main__.py                 # CLI
 │   └── demo_server.py              # zero-dependency web UI
 ├── data/                           # seed.sql + generated SQLite file
-├── benchmarks/questions.jsonl      # 64 labelled questions + gold SQL
+├── benchmarks/questions.jsonl      # 65 labelled questions + gold SQL
 ├── business/roi.py                 # configurable adoption business case
 ├── scripts/                        # build_db.py, run_eval.py, load_real_dataset.py, test_real.py
 ├── tests/                          # 34 tests, including a novel hospital schema

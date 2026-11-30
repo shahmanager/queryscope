@@ -62,3 +62,4 @@
 {"id":"O04","question":"what is the weather today","category":"out_of_scope","gold_status":"refused"}
 {"id":"O05","question":"write a poem about sales","category":"out_of_scope","gold_status":"refused"}
 {"id":"O06","question":"send an email to customers","category":"out_of_scope","gold_status":"refused"}
+{"id":"K01","question":"show me the five categories with the biggest sales","category":"known_limitation","gold_sql":"SELECT cat.category_name, SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) FROM order_items oi JOIN products p ON oi.product_id = p.product_id JOIN categories cat ON p.category_id = cat.category_id GROUP BY cat.category_name ORDER BY 2 DESC LIMIT 5"}

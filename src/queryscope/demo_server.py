@@ -188,7 +188,7 @@ PAGE = """<!doctype html>
     <div class="stat"><b>$0.00</b><small>API cost per query</small></div>
     <div class="stat"><b>8</b><small>Intent families</small></div>
     <div class="stat"><b>SELECT</b><small>Only — writes blocked</small></div>
-    <div class="stat"><b>64</b><small>Benchmark cases</small></div>
+    <div class="stat"><b>65</b><small>Benchmark cases</small></div>
   </div>
 
   <div class="panel">

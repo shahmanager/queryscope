@@ -1,21 +1,21 @@
 {
   "threshold": 0.48,
   "semantic": {
-    "threshold": 0.86,
+    "threshold": 0.83,
     "calibration": {
-      "cases": 46,
-      "decision_accuracy": 0.9348,
-      "execution_accuracy": 0.9211,
+      "cases": 47,
+      "decision_accuracy": 0.9362,
+      "execution_accuracy": 0.9231,
       "intent_accuracy": 0.8837,
       "retrieval_recall_at_1": 0.9302,
       "retrieval_recall_at_3": 0.9535,
       "refusal_precision": 1.0,
       "false_refusal_rate": 0.0,
-      "coverage": 0.8261,
+      "coverage": 0.8298,
       "clarification_recall": 1.0,
-      "latency_p50_ms": 30.62,
-      "latency_p95_ms": 36.48,
-      "mean_estimated_scan_cost": 136.3
+      "latency_p50_ms": 27.04,
+      "latency_p95_ms": 38.74,
+      "mean_estimated_scan_cost": 138.1
     },
     "test": {
       "cases": 18,
@@ -28,28 +28,36 @@
       "false_refusal_rate": 0.0,
       "coverage": 0.9444,
       "clarification_recall": 0.0,
-      "latency_p50_ms": 29.15,
-      "latency_p95_ms": 40.52,
+      "latency_p50_ms": 25.46,
+      "latency_p95_ms": 33.22,
       "mean_estimated_scan_cost": 151.1
     }
   },
-  "total_cases": 64,
-  "calibration_cases": 46,
+  "total_cases": 65,
+  "known_limitation_cases": 1,
+  "known_limitation_results": [
+    {
+      "question": "show me the five categories with the biggest sales",
+      "status": "refused",
+      "matches_gold": false
+    }
+  ],
+  "calibration_cases": 47,
   "test_cases": 18,
   "calibration": {
-    "cases": 46,
-    "decision_accuracy": 0.913,
-    "execution_accuracy": 0.9211,
+    "cases": 47,
+    "decision_accuracy": 0.8936,
+    "execution_accuracy": 0.8974,
     "intent_accuracy": 0.8372,
     "retrieval_recall_at_1": 0.8837,
     "retrieval_recall_at_3": 0.9302,
-    "refusal_precision": 0.8333,
-    "false_refusal_rate": 0.0,
-    "coverage": 0.8261,
+    "refusal_precision": 0.7143,
+    "false_refusal_rate": 0.0256,
+    "coverage": 0.8085,
     "clarification_recall": 0.6667,
-    "latency_p50_ms": 12.58,
-    "latency_p95_ms": 26.41,
-    "mean_estimated_scan_cost": 136.3
+    "latency_p50_ms": 2.82,
+    "latency_p95_ms": 5.17,
+    "mean_estimated_scan_cost": 133.4
   },
   "test": {
     "cases": 18,
@@ -62,11 +70,11 @@
     "false_refusal_rate": 0.0,
     "coverage": 0.9444,
     "clarification_recall": 0.0,
-    "latency_p50_ms": 8.15,
-    "latency_p95_ms": 66.5,
+    "latency_p50_ms": 2.14,
+    "latency_p95_ms": 4.66,
     "mean_estimated_scan_cost": 151.1
   },
-  "tuning_score": 0.913,
+  "tuning_score": 0.8936,
   "eval_now": "2026-06-30",
   "retriever": "lexical"
 }

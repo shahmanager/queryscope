@@ -161,7 +161,9 @@ def write_report(payload: dict) -> None:
         "",
         f"**Benchmark:** {payload['total_cases']} questions · "
         f"{payload['calibration_cases']} calibration / {payload['test_cases']} held-out test. "
-        f"The refusal threshold ({payload['threshold']:.2f}) was tuned on calibration only.",
+        f"The refusal threshold ({payload['threshold']:.2f}) was tuned on calibration only. "
+        f"{payload.get('known_limitation_cases', 0)} case(s) are labelled `known_limitation`: "
+        "deliberately included in the accuracy denominators to keep a real failure visible.",
         "",
         "## Held-out test results",
         "",
@@ -169,6 +171,18 @@ def write_report(payload: dict) -> None:
         "|---|---:|---:|",
     ]
     lines.extend(f"| {name} | {test_value} | {cal_value} |" for name, test_value, cal_value in rows)
+
+    known = payload.get("known_limitation_results") or []
+    if known:
+        lines += ["", "## Known limitation cases", "",
+                  "Included in the accuracy denominators on purpose. These are failures the "
+                  "system currently produces, not gold answers it was coached to match.", "",
+                  "| Question | Status | Matches gold SQL |", "|---|---|---|"]
+        lines.extend(
+            f"| {item['question']} | {item['status']} | {'PASS' if item['matches_gold'] else 'FAIL'} |"
+            for item in known
+        )
+
     sem = payload.get("semantic") or {}
     if "test" in sem:
         lines += [
@@ -221,6 +235,14 @@ def main() -> None:
         engine = Engine(now=EVAL_NOW, threshold=threshold)
         calibration_metrics = score(engine, calibration, conn)
         test_metrics = score(engine, test, conn)
+        known_results = []
+        for case in (c for c in cases if c["category"] == "known_limitation"):
+            answer = engine.ask(case["question"])
+            known_results.append({
+                "question": case["question"],
+                "status": answer.status,
+                "matches_gold": correct(case, answer, gold_rows(case, conn)),
+            })
 
         semantic_result = None
         try:
@@ -239,6 +261,8 @@ def main() -> None:
         "threshold": threshold,
         "semantic": semantic_result,
         "total_cases": len(cases),
+        "known_limitation_cases": sum(1 for c in cases if c["category"] == "known_limitation"),
+        "known_limitation_results": known_results,
         "calibration_cases": len(calibration),
         "test_cases": len(test),
         "calibration": calibration_metrics,
